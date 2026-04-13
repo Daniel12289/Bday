@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 🎉</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+font-family:'Poppins',sans-serif;
+overflow:hidden;
+}
+
+/* BACKGROUND SLIDER */
+.bg-slider{
+position:fixed;
+width:100%;
+height:100%;
+z-index:-2;
+}
+.bg-slider img{
+width:100%;
+height:100%;
+object-fit:cover;
+position:absolute;
+opacity:0;
+transition:1s;
+}
+.bg-slider img.active{opacity:1;}
+
+.overlay{
+position:fixed;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.4);
+z-index:-1;
+}
+
+/* MENU */
+.menu-btn{
+position:fixed;
+top:20px;
+left:20px;
+font-size:28px;
+background:#ff4d6d;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:10px;
+z-index:10;
+}
+
+/* PANEL */
+.panel{
+position:fixed;
+top:0;
+left:-100%;
+width:300px;
+height:100%;
+background:white;
+padding:20px;
+transition:0.5s;
+z-index:9;
+overflow:auto;
+}
+.panel.active{left:0;}
+
+h1{
+font-family:'Dancing Script',cursive;
+color:#ff4d6d;
+}
+
+/* WISH BOX */
+.wish{
+background:linear-gradient(45deg,#ff6b6b,#feca57);
+margin:10px 0;
+padding:12px;
+border-radius:10px;
+color:white;
+animation:pop 1.5s infinite alternate;
+}
+
+@keyframes pop{
+0%{transform:scale(1);}
+100%{transform:scale(1.05);}
+}
+
+/* MUSIC BUTTON */
+.music-btn{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#ff4d6d;
+color:white;
+border:none;
+padding:15px;
+border-radius:50%;
+font-size:20px;
+z-index:10;
+}
+
+/* HEARTS */
+.heart{
+position:fixed;
+color:red;
+animation:fade 3s forwards;
+font-size:20px;
+}
+@keyframes fade{
+0%{opacity:1;transform:scale(1);}
+100%{opacity:0;transform:translateY(-80px) scale(1.5);}
+}
+
+/* FLOATING QUOTES */
+.quote{
+position:fixed;
+color:white;
+font-weight:bold;
+font-family:'Dancing Script',cursive;
+animation:floatUp 4s ease forwards;
+white-space:nowrap;
+text-shadow:0 0 10px #ff4d6d;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(0) scale(0.8);opacity:0;}
+20%{opacity:1;}
+100%{transform:translateY(-200px) scale(1.3);opacity:0;}
+}
+
+/* POPUP */
+.popup{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:white;
+padding:20px;
+border-radius:15px;
+z-index:100;
+display:none;
+width:80%;
+text-align:center;
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+.popup button{
+margin-top:10px;
+padding:10px;
+border:none;
+background:#ff4d6d;
+color:white;
+border-radius:10px;
+}
+
+/* WHATSAPP */
+.wa-btn{
+position:fixed;
+bottom:80px;
+right:20px;
+background:#25D366;
+color:white;
+padding:12px;
+border-radius:50px;
+text-decoration:none;
+font-weight:bold;
+z-index:10;
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+<div class="bg-slider" id="bgTap">
+<img src="image1.jpg" class="active">
+<img src="image2.jpg">
+<img src="image3.jpg">
+<img src="image4.jpg">
+</div>
+
+<div class="overlay"></div>
+
+<!-- MENU -->
+<button class="menu-btn" onclick="togglePanel()">☰</button>
+
+<!-- PANEL -->
+<div class="panel" id="panel">
+<h1>Happy Birthday 🎉</h1>
+<p>Wishing you love, joy and happiness always 💖</p>
+
+<div class="wish">🎂 Sweet moments</div>
+<div class="wish">✨ Dreams come true</div>
+<div class="wish">🎁 Happiness always</div>
+<div class="wish">🌟 Shine forever</div>
+
+<button onclick="celebrate()">🎊 Celebrate</button>
+</div>
+
+<!-- MUSIC -->
+<button class="music-btn" onclick="toggleMusic()" id="musicBtn">🎵</button>
+
+<audio id="bgMusic" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- WHATSAPP -->
+<a class="wa-btn" href="https://wa.me/234701 943 5894?text=Happy%20Birthday%20🎉%20Wishing%20you%20love%20and%20happiness!" target="_blank">
+Send Wishes 💬
+</a>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+<h2>🎉 How to use this page</h2>
+<p>👉 Click the music button to play song</p>
+<p>👉 Tap screen to see hearts</p>
+<p>👉 Double tap image for birthday message</p>
+<p>👉 Send wishes on WhatsApp</p>
+<button onclick="closePopup()">Got it</button>
+</div>
+
+<script>
+
+/* SLIDER */
+const slides=document.querySelectorAll(".bg-slider img");
+let i=0;
+
+setInterval(()=>{
+slides[i].classList.remove("active");
+i=(i+1)%slides.length;
+slides[i].classList.add("active");
+},3000);
+
+/* PANEL */
+function togglePanel(){
+document.getElementById("panel").classList.toggle("active");
+}
+
+/* HEARTS */
+function celebrate(){
+for(let i=0;i<20;i++){
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.top=Math.random()*100+"vh";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),3000);
+}
+}
+
+/* TAP HEARTS */
+document.addEventListener("click",(e)=>{
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=e.clientX+"px";
+heart.style.top=e.clientY+"px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),3000);
+});
+
+/* MUSIC */
+const music=document.getElementById("bgMusic");
+const btn=document.getElementById("musicBtn");
+
+function toggleMusic(){
+if(music.paused){
+music.play();
+btn.innerText="⏸";
+}else{
+music.pause();
+btn.innerText="🎵";
+}
+}
+
+/* FLOATING QUOTES */
+const quotes=[
+"Happy Birthday 🎉",
+"God Bless You 💖",
+"More Life & Joy ✨",
+"Shine Forever 🌟",
+"Wishing You Happiness 🎂"
+];
+
+setInterval(()=>{
+let q=document.createElement("div");
+q.className="quote";
+q.innerText=quotes[Math.floor(Math.random()*quotes.length)];
+q.style.left=Math.random()*90+"vw";
+q.style.top=Math.random()*80+"vh";
+document.body.appendChild(q);
+setTimeout(()=>q.remove(),4000);
+},1500);
+
+/* DOUBLE TAP */
+let lastTap=0;
+document.getElementById("bgTap").addEventListener("click",(e)=>{
+let now=new Date().getTime();
+if(now-lastTap<300){
+
+let msg=document.createElement("div");
+msg.className="quote";
+msg.innerText="🎉 Happy Birthday! You are special 💖";
+msg.style.left=e.clientX+"px";
+msg.style.top=e.clientY+"px";
+msg.style.fontSize="25px";
+document.body.appendChild(msg);
+setTimeout(()=>msg.remove(),3000);
+
+}
+lastTap=now;
+});
+
+/* POPUP */
+window.onload=()=>{
+document.getElementById("popup").style.display="block";
+}
+
+function closePopup(){
+document.getElementById("popup").style.display="none";
+}
+
+</script>
+
+</body>
+</html>
